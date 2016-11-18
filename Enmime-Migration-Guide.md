@@ -29,3 +29,17 @@ becomes:
     var part *enmime.Part
     part, err = ReadParts(reader)
     from := part.Header.Get("From")
+
+## Part Content
+
+    var content []byte
+    content = part.Content()
+    // or
+    writer.Write(part.Content())
+
+becomes:
+
+    var content []byte
+    content, err = ioutil.ReadAll(part)
+    // or
+    io.Copy(writer, part)
