@@ -20,8 +20,12 @@ becomes:
 
 ## Part
 
-    *enmime.MIMEPart
+    var part *enmime.MIMEPart
+    part, err = ParseMIME(reader)
+    from := part.Header().Get("From")
 
 becomes:
 
-    *enmime.Part
+    var part *enmime.Part
+    part, err = ReadParts(reader)
+    from := part.Header.Get("From")
