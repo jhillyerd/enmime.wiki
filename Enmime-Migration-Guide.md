@@ -10,13 +10,14 @@ becomes:
 
 ## Envelope
 
+    msg, err := mail.ReadMessage(reader)
     var body *enmime.MIMEBody
     body, err = enmime.ParseMIMEBody(msg)
 
 becomes:
 
     var env *enmime.Envelope
-    env, err = enmime.EnvelopeFromMessage(msg)
+    env, err = enmime.ReadEnvelope(reader)
 
 ## Part
 
@@ -31,6 +32,8 @@ becomes:
     from := part.Header.Get("From")
 
 ## Part Content
+
+Both version of enmime would decode (base64 or quoted-printable) the content prior to making it available to clients.  The new version also converts content to UTF-8 if it can determine the character set.
 
     var content []byte
     content = part.Content()
