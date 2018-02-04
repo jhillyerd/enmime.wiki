@@ -48,3 +48,5 @@ Text(body []byte)
 To(name, addr string)
 ToAddrs(to []mail.Address)
 ```
+
+API docs can be found at https://godoc.org/github.com/jhillyerd/enmime#MailBuilder
