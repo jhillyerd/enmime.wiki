@@ -1,3 +1,4 @@
 Welcome to the enmime wiki!
 
-- go.enmime to [[enmime Migration Guide|Enmime-Migration-Guide]]
+- Deprecated go.enmime to [[enmime Migration Guide|Enmime-Migration-Guide]]
+- Creating messages with the enmime [[Builder]]
