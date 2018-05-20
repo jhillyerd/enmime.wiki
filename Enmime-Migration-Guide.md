@@ -22,18 +22,18 @@ becomes:
 ## Part
 
     var part *enmime.MIMEPart
-    part, err = ParseMIME(reader)
+    part, err = enmime.ParseMIME(reader)
     from := part.Header().Get("From")
 
 becomes:
 
     var part *enmime.Part
-    part, err = ReadParts(reader)
+    part, err = enmime.ReadParts(reader)
     from := part.Header.Get("From")
 
 ## Part Content
 
-Both version of enmime would decode (base64 or quoted-printable) the content prior to making it available to clients.  The new version also converts content to UTF-8 if it can determine the character set.
+Both versions of enmime would decode (base64 or quoted-printable) the content prior to making it available to clients.  The new version also converts content to UTF-8 if it can determine the character set.
 
     var content []byte
     content = part.Content()
@@ -43,6 +43,6 @@ Both version of enmime would decode (base64 or quoted-printable) the content pri
 becomes:
 
     var content []byte
-    content, err = ioutil.ReadAll(part)
+    part = part.Content
     // or
-    io.Copy(writer, part)
+    writer.Write(part.Content)
